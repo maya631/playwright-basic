@@ -41,9 +41,12 @@ test('Getting the text of the element', async ({ page }) => {
 
 test('Getting the attribute value of the element', async ({ page }) => {
     await page.goto(url);
-    await page.waitForTimeout(3000);
-    let actualAttributeValue = await page.locator('a').getAttribute('href'); // error, 
-    await page.waitForTimeout(3000);
+
+    const homeLink = page.getByRole('link', { name: 'Home' });
+
+    const actualAttributeValue = await homeLink.getAttribute('href');
+
     console.log('Actual Attribute Value: ' + actualAttributeValue);
-    await expect(page.locator('a')).toHaveAttribute('href', url);
+
+    await expect(homeLink).toHaveAttribute('href', '/');
 });
